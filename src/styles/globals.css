@@ -1,0 +1,632 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@layer base {
+  /* Remove light theme variables since we only use dark theme */
+  :root {
+    /* Dark theme colors */
+    --color-primary: #818cf8;
+    --color-primary-dark: #6366f1;
+    --color-primary-light: #c7d2fe;
+    --color-secondary: #38bdf8;
+    --color-secondary-dark: #0ea5e9;
+    --color-secondary-light: #bae6fd;
+    --color-accent: #fbbf24; 
+    --color-accent-dark: #f59e0b;
+    --color-accent-light: #fde68a;
+    
+    /* Hackathon-winning color scheme */
+    --color-neon-purple: #a855f7;
+    --color-electric-blue: #3b82f6;
+    --color-cyber-cyan: #06b6d4;
+    --color-fusion-pink: #ec4899;
+    --color-digital-teal: #0d9488;
+    
+    /* Enhanced glass effect colors for darker theme */
+    --glass-bg: rgba(15, 23, 42, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.05);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    
+    /* Animation durations */
+    --animation-slow: 0.8s;
+    --animation-medium: 0.5s;
+    --animation-fast: 0.3s;
+  }
+
+  /* ALWAYS apply dark mode - completely removes any light mode */
+  html {
+    @apply dark !important;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-slate-900 text-gray-100 font-[Inter] !important;
+    overflow-x: hidden;
+  }
+  
+  h1 {
+    @apply text-3xl font-bold font-[Space_Grotesk];
+  }
+  h2 {
+    @apply text-2xl font-bold font-[Space_Grotesk];
+  }
+  h3 {
+    @apply text-xl font-bold font-[Space_Grotesk];
+  }
+}
+
+@layer components {
+  /* Keep only dark mode button styles */
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] shadow-sm relative overflow-hidden;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-indigo-500 to-purple-600 shadow-md shadow-indigo-900/20 text-white;
+  }
+  
+  .btn-secondary {
+    @apply bg-gradient-to-r from-cyan-500 to-blue-600 shadow-md shadow-blue-900/20 text-white;
+  }
+  
+  .btn-accent {
+    @apply bg-gradient-to-r from-amber-400 to-orange-500 shadow-md shadow-orange-900/20 text-white;
+  }
+  
+  .btn-outline {
+    @apply border-2 border-primary-light text-primary-light hover:bg-primary/20 shadow-sm shadow-indigo-900/10;
+  }
+  
+  /* Modern hackathon-style buttons with shine effect */
+  .btn-shine {
+    @apply relative overflow-hidden;
+  }
+  
+  .btn-shine::after {
+    content: "";
+    @apply absolute top-0 left-0 w-full h-full bg-white opacity-0 z-10;
+    transform: translateX(-100%) skewX(-15deg);
+    transition: transform 0.6s, opacity 0.6s;
+  }
+  
+  .btn-shine:hover::after {
+    transform: translateX(100%) skewX(-15deg);
+    opacity: 0.15;
+  }
+  
+  /* Enhanced 3D Button */
+  .btn-3d {
+    @apply relative transform transition-all duration-200 active:top-1 active:shadow-sm;
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3);
+  }
+  
+  .btn-3d:active {
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Gradient Border Button */
+  .btn-gradient-border {
+    @apply relative border-none bg-slate-800;
+  }
+  
+  .btn-gradient-border::before {
+    content: "";
+    @apply absolute inset-0 rounded-md p-0.5 -z-10;
+    background: linear-gradient(90deg, var(--color-electric-blue), var(--color-neon-purple), var(--color-fusion-pink), var(--color-cyber-cyan));
+    background-size: 300% 100%;
+    animation: gradient-shift 5s ease infinite;
+  }
+  
+  /* Gradient Border Button */
+  .btn-gradient-border::after {
+    content: "";
+    @apply absolute inset-0 rounded-md p-0.5 -z-10;
+    background: linear-gradient(90deg, var(--color-neon-purple), var(--color-electric-blue));
+    background-size: 300% 100%;
+    animation: gradient-shift 5s ease infinite;
+  }
+  
+  .card {
+    @apply bg-slate-800 shadow-[0_4px_20px_rgba(0,0,0,0.4)] border border-slate-700/50 rounded-lg;
+  }
+  
+  .input {
+    @apply border-slate-700 bg-slate-800 text-white focus:ring-primary/70 rounded-md;
+  }
+  
+  /* Advanced Card Styles for Hackathon Project */
+  .card-modern {
+    @apply bg-gradient-to-b from-slate-800 to-slate-900 rounded-xl shadow-xl border border-slate-700/50 p-6 transition-all duration-500 relative overflow-hidden;
+  }
+  
+  .card-modern::before {
+    content: "";
+    @apply absolute inset-0 z-0 opacity-0 transition-opacity duration-500;
+    background: linear-gradient(to bottom right, rgba(129, 140, 248, 0.1), rgba(221, 214, 254, 0.05));
+  }
+  
+  .card-modern:hover::before {
+    @apply opacity-100;
+  }
+  
+  /* Glassmorphism Card */
+  .card-glass {
+    @apply rounded-xl relative;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+  
+  /* Product Card with Modern Design */
+  .product-card {
+    @apply bg-slate-800 border border-slate-700 rounded-xl overflow-hidden transition-all duration-300;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  }
+  
+  .product-card:hover {
+    @apply transform -translate-y-2;
+    box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.4), 0 0 15px rgba(99, 102, 241, 0.15);
+  }
+  
+  /* Card hover effects */
+  .hover-card {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+  }
+  
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r;
+  }
+  
+  .gradient-primary {
+    @apply from-indigo-400 to-violet-400;
+  }
+  
+  .gradient-secondary {
+    @apply from-cyan-400 to-blue-400;
+  }
+  
+  .gradient-accent {
+    @apply from-amber-400 to-orange-400;
+  }
+  
+  /* Hackathon-winning gradients */
+  .gradient-cyber {
+    @apply from-cyan-400 via-blue-500 to-purple-600;
+  }
+  
+  .gradient-future {
+    @apply from-purple-600 via-pink-500 to-red-500;
+  }
+  
+  .gradient-neon {
+    @apply from-green-400 via-cyan-400 to-blue-500;
+  }
+  
+  .gradient-sunset {
+    @apply from-orange-500 via-pink-500 to-purple-600;
+  }
+  
+  /* Gradient borders */
+  .gradient-border {
+    position: relative;
+  }
+  
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0.5rem;
+    padding: 2px;
+    background: linear-gradient(to right, var(--color-electric-blue), var(--color-neon-purple));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  
+  /* Glow effects for dark mode */
+  .glow-primary {
+    box-shadow: 0 0 15px rgba(129, 140, 248, 0.5);
+  }
+  
+  .glow-secondary {
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+  }
+  
+  .glow-accent {
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+  }
+  
+  /* Enhanced glow effects for cards and buttons */
+  .glow-neon {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.6), 0 0 30px rgba(168, 85, 247, 0.4), 0 0 40px rgba(168, 85, 247, 0.2);
+  }
+  
+  .glow-cyber {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.6), 0 0 30px rgba(6, 182, 212, 0.4), 0 0 40px rgba(6, 182, 212, 0.2);
+  }
+  
+  .glow-electric {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.6), 0 0 30px rgba(59, 130, 246, 0.4), 0 0 40px rgba(59, 130, 246, 0.2);
+  }
+}
+
+/* Enhanced animations for a winning hackathon project */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUpFade {
+  from { 
+    opacity: 0; 
+    transform: translateY(20px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from { 
+    opacity: 0; 
+    transform: translateX(-30px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from { 
+    opacity: 0; 
+    transform: translateX(30px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0; 
+    transform: scale(0.9);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 5px rgba(99, 102, 241, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.8); }
+  100% { box-shadow: 0 0 5px rgba(99, 102, 241, 0.5); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* New animations for hackathon project */
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes cyber-pulse {
+  0% { box-shadow: 0 0 5px rgba(168, 85, 247, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.8), 0 0 30px rgba(168, 85, 247, 0.5); }
+  100% { box-shadow: 0 0 5px rgba(168, 85, 247, 0.5); }
+}
+
+@keyframes neon-flicker {
+  0%, 19.999%, 22%, 62.999%, 64%, 64.999%, 70%, 100% {
+    opacity: 0.99;
+    text-shadow: 0 0 5px rgba(168, 85, 247, 0.8), 0 0 10px rgba(168, 85, 247, 0.6);
+  }
+  20%, 21.999%, 63%, 63.999%, 65%, 69.999% {
+    opacity: 0.6;
+    text-shadow: none;
+  }
+}
+
+@keyframes rotate-bg {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes bounce-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* Animation utility classes */
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.animate-slideUp {
+  animation: slideUpFade 0.5s ease forwards;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.5s ease forwards;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.5s ease forwards;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.5s cubic-bezier(0.17, 0.67, 0.3, 1.33) forwards;
+}
+
+.animate-pulse-slow {
+  animation: pulse 3s infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+.animate-glow {
+  animation: glow 3s infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 300% 100%;
+  animation: gradient-shift 5s ease infinite;
+}
+
+.animate-cyber-pulse {
+  animation: cyber-pulse 3s infinite;
+}
+
+.animate-neon-flicker {
+  animation: neon-flicker 3s infinite;
+}
+
+.animate-rotate-slow {
+  animation: rotate-bg 20s linear infinite;
+}
+
+.animate-bounce-soft {
+  animation: bounce-soft 3s ease-in-out infinite;
+}
+
+/* Delayed animations for staggered effects */
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
+}
+
+/* Spinner styles */
+.spinner {
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border-left-color: var(--color-primary);
+  animation: spin 1s ease infinite;
+}
+
+.spinner-small {
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border-left-color: var(--color-primary);
+  animation: spin 1s ease infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Modern Spinner with Glowing Effect */
+.spinner-glow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(to right, var(--color-neon-purple), var(--color-electric-blue));
+  position: relative;
+  animation: spin 1s linear infinite, glow 3s infinite;
+}
+
+.spinner-glow::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  background: #0f172a;
+  border-radius: 50%;
+}
+
+/* Glass morphism effect */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Modern Glass Card for Hackathon */
+.glass-card {
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  @apply transition-all duration-300 hover:border-white/15 hover:shadow-lg hover:shadow-purple-900/20;
+}
+
+/* Modern text effects */
+.text-outline {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+}
+
+.text-glow {
+  text-shadow: 0 0 5px currentColor;
+}
+
+.text-neon {
+  text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor;
+}
+
+/* 3D text effect */
+.text-3d {
+  text-shadow: 
+    0px 1px 0px rgba(255, 255, 255, 0.2),
+    0px 2px 0px rgba(255, 255, 255, 0.1),
+    0px 3px 0px rgba(0, 0, 0, 0.1),
+    0px 4px 0px rgba(0, 0, 0, 0.1),
+    0px 5px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Cyberpunk/Hackathon style text with animated gradient */
+.text-cyber {
+  background: linear-gradient(90deg, #a855f7, #3b82f6, #06b6d4, #a855f7);
+  background-size: 300% 100%;
+  animation: gradient-shift 5s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Soft inner shadow for dark mode */
+.inner-shadow {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Stronger dark mode enforcement */
+body, 
+#__next,
+main,
+.app-container,
+.page-container {
+  @apply bg-slate-900 text-white !important;
+  background-color: #0f172a !important;
+}
+
+/* Prevent white flashes during page transitions */
+#__next {
+  background-color: #0f172a !important;
+}
+
+/* Override any background color classes with !important where needed */
+.bg-white,
+.bg-gray-50,
+.bg-gray-100,
+.bg-gray-200 {
+  @apply bg-slate-900 !important;
+}
+
+/* Enhance contrast for text on dark backgrounds */
+.dark p {
+  @apply text-gray-200;
+}
+
+/* Ensure that any special containers also respect dark theme */
+.container,
+section,
+header,
+footer,
+.card,
+.content-area {
+  background-color: transparent !important;
+}
+
+/* Advanced Card Styles for Hackathon Project */
+.input {
+  @apply border border-slate-700 bg-slate-800 text-white focus:ring-primary/70 rounded-md relative transition-all duration-300;
+  box-shadow: 0 0 0 rgba(129, 140, 248, 0);
+}
+
+.input:focus {
+  @apply border-primary;
+  box-shadow: 0 0 10px rgba(129, 140, 248, 0.3), 0 0 5px rgba(129, 140, 248, 0.2);
+}
+
+/* Glowing input field with gradient effect */
+.input-glow {
+  position: relative;
+}
+
+.input-glow::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(90deg, var(--color-electric-blue), var(--color-neon-purple), var(--color-fusion-pink));
+  border-radius: 0.5rem;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.input-glow:focus-within::before {
+  opacity: 1;
+  animation: gradient-shift 3s ease infinite;
+} 
